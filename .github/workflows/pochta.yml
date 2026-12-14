@@ -1,0 +1,41 @@
+name: Почтовый помощник LiveDent
+on:
+  schedule:
+    - cron: "7 * * * *"    # разбор почты — каждый час
+    - cron: "37 4 * * *"   # сводка — каждый день в 07:37 по Москве (04:37 UTC)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Что сделать"
+        type: choice
+        options: [dry-run, sort, digest]
+        default: dry-run
+permissions:
+  contents: read
+concurrency:
+  group: pochta
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pochta/requirements.txt
+      - run: pip install -r pochta/requirements.txt
+      - name: Запуск
+        env:
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '37 4 * * *' && 'digest' || 'sort') }}
+        run: |
+          case "$MODE" in
+            dry-run) python pochta/livedent_mail.py sort --dry-run ;;
+            sort)    python pochta/livedent_mail.py sort ;;
+            digest)  python pochta/livedent_mail.py sort && python pochta/livedent_mail.py digest ;;
+          esac
