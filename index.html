@@ -112,7 +112,7 @@ const PLAN_START_NOTE = "План v1 от 25.11.2026";
 const WARMUP = {
   id:"warmup", kind:"warmup", name:"Разминка", where:"Эллипс, потом коврик",
   items:[
-    "Эллипс 8–10 минут, лёгкий темп (если ноет голеностоп — велотренажёр)",
+    "Эллипс 10 минут, лёгкий темп (если ноет голеностоп — велотренажёр)",
     "Напряжение пресса лёжа без подъёма головы: 5 × 10 с (одна нога согнута, ладони под поясницей)",
     "Боковая планка с колен: 3 × 10 с на каждую сторону",
     "«Птица-собака» на четвереньках: 6 раз на каждую сторону, медленно"
@@ -258,11 +258,11 @@ const DAYS = {
   B:{title:"Тренировка B",focus:"Спина, грудь, ягодичные, плечи, кор",list:["chestrow","machpress","abduct","latraise","facepull","hammer","pallof","backext","cushioncrunch"],cardio:"Эллипс или велотренажёр (эллипс — только если не болит голеностоп)"}
 };
 function phase(week){
-  if(week<=4) return {label:"Втягивание",sets:3,rir:"2–3",cardio:15,mult:1};
-  if(week<=8) return {label:"Рост весов",sets:3,rir:"2",cardio:20,mult:1};
-  if(week<=11) return {label:"Удержание силы",sets:3,mainSets:4,rir:"1–2",cardio:20,mult:1};
-  if(week===12) return {label:"Разгрузка",sets:2,rir:"3–4",cardio:15,mult:0.7};
-  return {label:"Удержание силы",sets:3,mainSets:4,rir:"1–2",cardio:20,mult:1};
+  if(week<=4) return {label:"Втягивание",sets:3,rir:"2–3",cardio:10,mult:1};
+  if(week<=8) return {label:"Рост весов",sets:3,rir:"2",cardio:10,mult:1};
+  if(week<=11) return {label:"Удержание силы",sets:3,mainSets:4,rir:"1–2",cardio:10,mult:1};
+  if(week===12) return {label:"Разгрузка",sets:2,rir:"3–4",cardio:10,mult:0.7};
+  return {label:"Удержание силы",sets:3,mainSets:4,rir:"1–2",cardio:10,mult:1};
 }
 function setsFor(id,ph){return (ph.mainSets && EX[id].main) ? ph.mainSets : ph.sets;}
 
